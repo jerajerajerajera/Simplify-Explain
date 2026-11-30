@@ -128,6 +128,10 @@ public function explainProblem(string $id, \App\Models\User $user): ?array
       : null;
   Notification::make()->danger()->title($message)->actions(array_filter([$explain]))->send();
   ```
+- An error without a log of its own (a server that does not answer, a missing setting) needs no source class:
+  `Problems::remember($title, $body, $server)` keeps the message on the panel for the signed-in user and returns its
+  id, or `null` when that user cannot have it explained. Call it when the error happens, not on every render; Explain
+  adds the server's console (or the panel log for root admins) itself. Simplify uses it for its own error toasts.
 - Simplify's Health page uses this with ids like `simplify:health:queue`.
 
 ## Routes
