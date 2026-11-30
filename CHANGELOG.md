@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- For developers: putting Explain's button after your own plugin's errors is now a documented public API that stays the same within 2.x, with a check that guards it. With Simplify 2.0 (add-on API 14) the support link for customers comes from Simplify's public `PanelSettings::supportUrl()`. Nothing looks or works different.
+
 ## 2.0.0-rc.1
 
 - First release candidate of 2.0.0.

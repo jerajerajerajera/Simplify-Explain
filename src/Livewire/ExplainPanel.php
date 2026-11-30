@@ -80,6 +80,10 @@ final class ExplainPanel extends Component
         if (user()?->isAdmin() || ! class_exists(PanelSettings::class) || ! app()->providerIsLoaded(self::HOSTING)) {
             return null;
         }
+        // supportUrl() is the core's public API since add-on API 14; an older core only has get().
+        if (method_exists(PanelSettings::class, 'supportUrl')) {
+            return PanelSettings::supportUrl();
+        }
         $url = PanelSettings::get('support_url');
 
         return is_string($url) && $url !== '' ? $url : null;
