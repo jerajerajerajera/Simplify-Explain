@@ -6,6 +6,7 @@ find src tests resources lang database -name '*.php' -print0 | xargs -0 -n1 php 
 php tests/providers.php
 php tests/logcheck.php
 php tests/logs.php
+php tests/problems-api.php
 php tests/lang.php
 python3 tests/hub-check.py
 bash tests/secrets.sh

@@ -55,6 +55,11 @@ around that, all for root admins:
 Any Pelican plugin can put Explain's question button after its own error messages. Your plugin does not need Explain
 or Simplify for this: without Explain nothing renders and nothing is called.
 
+This is a public API: the hook, the tag, the two methods of a source and `Problems::notificationAction()` stay the
+same within 2.x (`tests/problems-api.php` guards them). Simplify's example add-on,
+[`examples/hello-addon`](https://github.com/jerajerajerajera/Simplify/tree/main/examples/hello-addon), does all of it
+for a failed save.
+
 **1. Mark the error in your view**, right after the error text, while the error is shown:
 
 ```blade
