@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Simplify\Explain\Problems;
 
+use App\Models\Server;
 use Filament\Actions\Action;
 use Simplify\Explain\Services\Settings;
 use Throwable;
@@ -39,6 +40,23 @@ final class Problems
                 ->color('gray')
                 ->dispatch('simplify-explain-problem', ['problem' => $id])
                 ->close();
+        } catch (Throwable $error) {
+            report($error);
+
+            return null;
+        }
+    }
+
+    /**
+     * Keeps an error message on the panel for the signed-in user and returns its id, for an error without a log of its
+     * own (Simplify's ADDONS.md, "Errors"): a server that does not answer, a setting that is missing. Explain adds the
+     * server's console, or the panel log for root admins. Null when this user cannot have it explained. Call it when the
+     * error happens, not on every render: every call keeps one message for half an hour.
+     */
+    public static function remember(string $title, string $body = '', ?Server $server = null): ?string
+    {
+        try {
+            return Settings::availableFor(user()) ? MessageProblems::remember($title, $body, $server) : null;
         } catch (Throwable $error) {
             report($error);
 
