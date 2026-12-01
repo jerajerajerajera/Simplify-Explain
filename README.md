@@ -12,6 +12,46 @@ Simplify's add-on list, and Simplify's setup asks for the service, the key and w
 installed, customers also get **Open a ticket** under a problem: with Hosting's tickets switched on it starts a new
 ticket with the explanation filled in, otherwise it opens the support link set in Simplify's settings.
 
+## Highlights
+
+- Explain on a server's console: first whether something is wrong, then the likely cause and steps to fix it.
+- A question button after every error message, in Simplify, its add-ons, Pelican and other plugins.
+- Your own key for Claude, GPT or Gemini, or your own Ollama server.
+- An emergency page and a command for when the panel itself is broken.
+
+## All features
+
+### Explaining
+
+- **Explain** on a server's console. For root admins also the panel log and the Wings log of a node.
+- Every red message in Pelican gets an **Explain** link, and Pelican's Health page an Explain button while a check
+  fails or warns. With Simplify, its error messages and those of its add-ons get the question button.
+- The answer names the model and how many lines it read. Passwords, keys and user names in addresses are hidden
+  before the lines leave the panel.
+
+### Services and limits
+
+- Claude, GPT or Gemini with your own API key and a model you pick, or Ollama on your own server so the logs stay on
+  your network. **Test** checks the key or the address.
+- Who may use it: everyone who can see a console, or administrators only. A fixed daily limit of explanations for the whole panel.
+- The key is stored encrypted and never shown again; **Remove the saved key** takes it away.
+
+### When the panel breaks
+
+- The plain page `/simplify-explain/emergency`, the command `php artisan simplify-explain:check` and a temporary
+  address to the emergency page, for root admins. Pelican's 500 page links to it.
+
+### With Simplify and Hosting
+
+- Simplify's setup asks for the service, the key and who may use it, and the service is also under Connections in the
+  account menu.
+- With Simplify Hosting: **Open a ticket** under an explanation for customers, with the explanation filled in when
+  Hosting's tickets are on, else the support link.
+
+### For other plugins
+
+- A public API to put Explain's button after your own plugin's errors (see below).
+
 ## Setup
 
 1. Install the plugin from the Pelican Hub.
