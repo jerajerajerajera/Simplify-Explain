@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed: updates come from pelican.dev, the Pelican Hub's new address. Panels with the Hub key get beta updates again.
 - For developers: `Problems::remember()` gives any plugin Explain's button for an error without a log of its own, such as a server that does not answer. Simplify uses it for its own error messages. The list of connections between Simplify's plugins (`docs/koppelingen.md`) and its check are in this repository too.
 
 - For developers: putting Explain's button after your own plugin's errors is now a documented public API that stays the same within 2.x, with a check that guards it. With Simplify 2.0 (add-on API 14) the support link for customers comes from Simplify's public `PanelSettings::supportUrl()`. Nothing looks or works different.
