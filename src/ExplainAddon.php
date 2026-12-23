@@ -62,6 +62,16 @@ final class ExplainAddon extends Addon
     }
 
     /**
+     * One line under Connections in Simplify's admin menu (add-on API 19): the service, the key and who may ask.
+     *
+     * @return list<array{group: string, key: string, label: string, part: string}>
+     */
+    public function adminPages(): array
+    {
+        return ExplainSettings::canAccess() ? [['group' => 'connections', 'key' => 'explain', 'label' => 'Explain (AI)', 'part' => 'all']] : [];
+    }
+
+    /**
      * Explain's AI service as a row on Simplify's Connections page (add-on API 6), for root admins only: they are the
      * ones who may change it.
      *
