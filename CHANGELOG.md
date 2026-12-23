@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.4
+
 - New: Save also tests an API key you just typed and says so when it does not work, instead of the first person who asks for an explanation finding out.
 - Changed: with the newest Simplify, its settings are under Admin › Connections › Explain (AI).
 - Fixed: some passwords and keys in a log were sent to the AI service readable: `DB_PASSWORD=`, `RCON_PASSWORD:`, a password or token in JSON, `--password x`, `+rcon_password x`, `-Dtoken=`, the token after `Authorization: Bearer`, the address of a Discord or Slack webhook, and shortened IPv6 addresses. They are now hidden like the others, before anything leaves the panel (EX-B3).
