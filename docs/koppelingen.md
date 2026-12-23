@@ -32,10 +32,12 @@ Plugins heten naar hun id: `simplify` (kern), `simplify-toolkit`, `simplify-serv
 | KP-1 | tag | `simplify.addons` | simplify | simplify-toolkit, simplify-servermaker, simplify-eggupdates, simplify-explain, simplify-hosting, simplify-themes | alle add-ons (ADDONS.md) |
 | KP-2 | tag | `simplify.problems` | simplify-explain | simplify, simplify-toolkit, simplify-servermaker, simplify-eggupdates | elke plugin met een eigen foutbron |
 | KP-3 | tag | `simplify.server-settings-sections` | simplify-toolkit | simplify-servermaker | Server Maker (`ToolkitSections`) |
+| KP-78 | tag | `simplify.toolkit.player-counts` | simplify-toolkit | plugins van anderen met een eigen spelersteller (bijv. Universal Query Port) | niemand van ons; de methodes (`id`, `label`, `supports`, `count`) en het antwoord (`online`, `players`, `max`, `names`, `version`) liggen vast (Toolkit README, "For other plugins: player counters") |
 | KP-4 | event | `simplify.push` | simplify | simplify-hosting | Hosting (tickets) |
 | KP-5 | event | `simplify.embed.server` | simplify | simplify-toolkit | Toolkit (`EmbedDetails`), website-plugin |
 | KP-6 | hook | `simplify::problem.actions` | simplify-explain | simplify, simplify-toolkit, simplify-servermaker, simplify-eggupdates | elke plugin met foutmeldingen |
 | KP-7 | browser-event | `simplify:create` | simplify | simplify-servermaker | Server Maker (Create-knoppen in Admin) |
+| KP-79 | browser-event | `simplify-unsaved-done` + `window.SimplifyUnsaved.done()` | simplify (`unsaved.js`, `closeCreate()` in de Create-popup) | simplify-servermaker, simplify-toolkit, simplify-hosting | Server Maker (na Create/Delete draft); add-ons met eigen standalone-balk luisteren naar het event |
 
 ## Addon-methodes (`Simplify\Core\Addons\Addon`, ADDONS.md)
 
@@ -69,6 +71,7 @@ Een nieuwe methode: default + regel in ADDONS.md + `Addon::API` omhoog + een reg
 | KP-33 | addon | `statusPageBody` | simplify | simplify-themes | Themes |
 | KP-34 | addon | `overviewDefaults` | simplify | simplify-themes | Themes; elke nieuwe Customize-keuze hieronder |
 | KP-35 | addon | `mailAccent` | simplify | simplify-themes | Themes (kleur van de mails, Settings › Emails) |
+| KP-80 | addon | `themeHooks` | simplify | simplify-themes (leest), simplify-toolkit (geeft 8 blokken: tk-quick-commands, tk-list, tk-columns, tk-settings, tk-motd, tk-log, tk-counts, tk-connection) | Themes (lijst "Classes and variables" in Developer, stabiele klassen per add-on) |
 
 ## Customize-keuzes (overzicht › Customize; `OVERVIEW_DEFAULTS` in `dashboard.js`)
 
@@ -107,6 +110,7 @@ Een thema zet ze met `overviewDefaults()`. **Nieuwe keuze in de kern: Themes bes
 | KP-65 | kernklasse | `Simplify\Core\Subdomains\Subdomains` | simplify | simplify-servermaker | Server Maker, website-plugin |
 | KP-66 | kernklasse | `Simplify\Core\Embed\Services\EmbedServers` | simplify | | website-plugin |
 | KP-67 | kernklasse | `Simplify\Core\Health\HostHealth` | simplify | | (geen add-on nu) |
+| KP-81 | kernklasse | `Simplify\Core\Themes\ThemeHooks` | simplify | simplify-themes | Themes (Developer: namen per pagina; Easy: --ps-text-scale) |
 | KP-68 | tokens | `--ps-*` | simplify | simplify-toolkit, simplify-servermaker, simplify-hosting, simplify-themes, simplify-explain | Themes (tokens per onderdeel); andere add-ons met fallback |
 
 ## Klassen van add-ons die andere plugins gebruiken
@@ -121,3 +125,4 @@ Een thema zet ze met `overviewDefaults()`. **Nieuwe keuze in de kern: Themes bes
 | KP-75 | add-on-klasse | `Simplify\Hosting\Providers\HostingServiceProvider` | simplify-hosting | simplify-explain | Explain ("Open a ticket" alleen met Hosting) |
 | KP-76 | add-on-klasse | `Simplify\Hosting\Services\Tickets` | simplify-hosting | simplify-explain | Explain (`Tickets::draft`) |
 | KP-77 | add-on-klasse | `Simplify\Hosting\Notifications\TicketMail` | simplify-hosting | simplify | kern (`MailLook::KINDS`: eigen regel boven de ticketmails); hernoemen = kern mee |
+| KP-82 | add-on-klasse | `Simplify\Toolkit\Services\ServerSoftware` | simplify-toolkit | simplify-servermaker | Server Maker (bestaat de klasse, dan laat Server Maker zijn eigen Server software weg; hernoemen = Server Maker mee) |
