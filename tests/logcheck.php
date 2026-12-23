@@ -39,6 +39,45 @@ check('password without a user hidden', $addresses[2] === 'redis://[hidden]@[hid
 check('token in an address hidden', $addresses[3] === 'Cloning https://[hidden]@github.com/example/plugin.git');
 check('password with an @ in it hidden', $addresses[4] === 'mongodb+srv://[hidden]@cluster0.example.net/test');
 check('an address without a password stays', $addresses[5] === 'See https://example.com/docs?page=2 for help');
+// The other ways a password or token stands in a log (EX-B3). None of these may reach the AI service.
+foreach ([
+    'DB_PASSWORD=Zz9secret' => 'DB_PASSWORD=[hidden]',
+    'RCON_PASSWORD: Zz9secret' => 'RCON_PASSWORD: [hidden]',
+    'rconPassword=Zz9secret' => 'rconPassword=[hidden]',
+    'MYSQL_PASS=Zz9secret' => 'MYSQL_PASS=[hidden]',
+    'APP_KEY=base64:Zz9secret/+=' => 'APP_KEY=[hidden]',
+    'CF_API_KEY=Zz9secret' => 'CF_API_KEY=[hidden]',
+    'password = "two Zz9secret words" next' => 'password = [hidden] next',
+    '{"user":"a","password":"Zz9 \"secret","port":1}' => '{"user":"a","password":[hidden],"port":1}',
+    '{"access_token": "Zz9secret", "ok": true}' => '{"access_token": [hidden], "ok": true}',
+    'body: "{\"password\":\"Zz9 secret\",\"port\":1}"' => 'body: "{\"password\":[hidden],\"port\":1}"',
+    "['password' => 'Zz9secret', 'port' => 1]" => "['password' => [hidden], 'port' => 1]",
+    'start --password Zz9secret --port 1' => 'start --password [hidden] --port 1',
+    './srcds +rcon_password Zz9secret +map de_dust2' => './srcds +rcon_password [hidden] +map de_dust2',
+    'sv_password "Zz9 secret"' => 'sv_password [hidden]',
+    'java -Dtoken=Zz9secret -jar x.jar' => 'java -Dtoken=[hidden] -jar x.jar',
+    'Authorization: Bearer Zz9secret' => 'Authorization: [hidden]',
+    'sent Bearer Zz9secret to the site' => 'sent Bearer [hidden] to the site',
+    'POST https://discord.com/api/webhooks/123456789/Zz9secret failed' => 'POST https://discord.com/api/webhooks/123456789/[hidden] failed',
+    'jwt eyJhbGciOi.Zz9secret.Zz9secret end' => 'jwt [hidden] end',
+    'from fe80::1 and 2001:db8::8a2e:370:7334, [::1]:25565' => 'from [hidden ip] and [hidden ip], [[hidden ip]]:25565',
+    'from ::ffff:203.0.113.7' => 'from ::ffff:[hidden ip]',
+] as $line => $expected) {
+    $got = LogCheck::sanitize([$line])[0];
+    check("hidden (EX-B3): $line", $got === $expected && ! str_contains($got, 'secret"') && ! str_contains($got, 'Zz9'));
+}
+// What the explanation needs stays readable.
+foreach ([
+    'Illuminate\Session\TokenMismatchException: CSRF token mismatch.',
+    'Call to undefined method App\Models\Token::create()',
+    'at DB::table and Facade::add (Cache.php:12)',
+    'Listening on :::25565 and [::]:25565',
+    'Start with --token --port 1',
+    'The password is wrong for this database user',
+    '[12:00:01] [main/INFO]: Loading 120 mods, first pass: 3 of 7',
+] as $line) {
+    check("stays (EX-B3): $line", LogCheck::sanitize([$line])[0] === $line);
+}
 check('only the last lines are kept', count(LogCheck::sanitize(range(1, 250))) === LogCheck::LINES && LogCheck::sanitize(range(1, 250))[0] === '151');
 
 $question = LogCheck::question(['a', 'b'], 'Game or software: Paper');

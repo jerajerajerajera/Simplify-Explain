@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: some passwords and keys in a log were sent to the AI service readable: `DB_PASSWORD=`, `RCON_PASSWORD:`, a password or token in JSON, `--password x`, `+rcon_password x`, `-Dtoken=`, the token after `Authorization: Bearer`, the address of a Discord or Slack webhook, and shortened IPv6 addresses. They are now hidden like the others, before anything leaves the panel (EX-B3).
+
 ## 2.0.0-rc.3
 
 - Changed: updates come from pelican.dev, the Pelican Hub's new address. Panels with the Hub key get beta updates again.

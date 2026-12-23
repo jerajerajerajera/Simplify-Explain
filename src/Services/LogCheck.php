@@ -96,13 +96,30 @@ final class LogCheck
      */
     public static function sanitize(iterable $lines): array
     {
+        // What a secret is called; whatever stands before it (DB_PASSWORD, rconPassword, -Dtoken) does not matter.
+        $name = 'password(?:_hash)?|passwd|passphrase|(?<=[_.\-])pass|\bpass(?=\s*=)|secret|token|authorization'
+            .'|(?:api|app|access|auth|private|secret|encryption|license)[_-]?key';
+        // Its value: between quotes (also escaped ones, JSON inside a string), a scheme with its token, or one word.
+        $value = '(?:\\\\+"[^"]*"?|"(?:[^"\\\\]|\\\\.)*"?|\'(?:[^\'\\\\]|\\\\.)*\'?|(?:Bearer|Basic|Digest|Token|Bot)\s+\S+|\S+)';
         $patterns = [
             // The user and password inside an address, such as mysql://user:password@host. First, so the e-mail pattern
             // does not take a part of it.
             '#\b([a-z][a-z0-9+.\-]*://)[^\s/?\#]+@#i' => '$1[hidden]@',
-            '/\b(password|passwd|secret|token|api[_-]?key|authorization)(\s*[:=]\s*)\S+/i' => '$1$2[hidden]',
+            // Whoever has a webhook's address can post with it.
+            '#(\bdiscord(?:app)?\.com/api/(?:v\d+/)?webhooks/\d+/)[\w\-]+#i' => '$1[hidden]',
+            '#(\bhooks\.slack\.com/services/)[\w/\-]+#i' => '$1[hidden]',
+            // password=x, "password": "x", 'password' => 'x' and Authorization: Bearer x.
+            '/('.$name.')(["\'\\\\]*\s*(?:=>|[:=](?!:))\s*)'.$value.'/i' => '$1$2[hidden]',
+            // --password x and +rcon_password x on a command line, and rcon_password "x" as Source games print it.
+            '/((?<!\S)[+\-]{1,2}[\w.\-]{0,60}?(?:'.$name.')|\b(?:rcon|sv)_password)(\s+)(?![+\-]{1,2}[a-z])'.$value.'/i' => '$1$2[hidden]',
+            '/\b(Bearer\s+)[\w.~+\/=\-]{6,}/i' => '$1[hidden]',
+            // Tokens in parts: a JSON Web Token and a Discord bot's token.
+            '/\beyJ[\w\-]+\.[\w\-]+\.[\w\-]*/' => '[hidden]',
+            '/\b[\w\-]{23,28}\.[\w\-]{6,7}\.[\w\-]{27,}/' => '[hidden]',
             '/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i' => '[hidden email]',
             '/\b(?:\d{1,3}\.){3}\d{1,3}\b/' => '[hidden ip]',
+            // A shortened IPv6 address (fe80::1). It has a digit; Class::method has none, and :::25565 is only a port.
+            '/(?<![\w:.])(?!:::)(?=[0-9a-f:]*\d)(?:[0-9a-f]{1,4}(?::[0-9a-f]{1,4}){0,6})?::(?:[0-9a-f]{1,4}(?::[0-9a-f]{1,4}){0,6})?(?!\w)/i' => '[hidden ip]',
             '/\b(?:[0-9a-f]{1,4}:){3,7}[0-9a-f]{1,4}\b/i' => '[hidden ip]',
             '/\b(?=[A-Za-z0-9_\-]*\d)(?=[A-Za-z0-9_\-]*[A-Za-z])[A-Za-z0-9_\-]{32,}\b/' => '[hidden]',
         ];
