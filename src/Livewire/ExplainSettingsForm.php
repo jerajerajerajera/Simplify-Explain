@@ -19,6 +19,7 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Schemas\Schema;
 use Illuminate\Contracts\View\View;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use Simplify\Explain\Ai\Client;
@@ -35,6 +36,10 @@ class ExplainSettingsForm extends Component implements HasActions, HasSchemas
 {
     use InteractsWithActions;
     use InteractsWithForms;
+
+    /** Simplify's admin menu names the part of a form it shows; Explain has one, so it is always everything. */
+    #[Locked]
+    public ?string $part = null;
 
     /** @var array<string, mixed>|null */
     public ?array $data = [];
@@ -152,9 +157,14 @@ class ExplainSettingsForm extends Component implements HasActions, HasSchemas
     {
         abort_unless(self::canAccess(), 403);
         $state = $this->form->getState();
+        $typed = trim((string) ($state['key'] ?? '')) !== '';
         Settings::save($state);
         $this->fillForm();
         Notification::make()->title(__('simplify-explain::settings.saved'))->success()->send();
+        // A new key or address is tried at once: a wrong one shows here, not at the first question of a customer.
+        if ($typed) {
+            $this->test();
+        }
     }
 
     /** A button with a confirmation, not a switch: the key goes at once, other changes stay unsaved. */
