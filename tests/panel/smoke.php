@@ -517,10 +517,11 @@ step('a follow-up question sends the cleaned log and the earlier turns, at most 
     must(is_string($talk) && $panel->get('result.sent') === null && $panel->get('result.talk') === null, 'no explanation was kept, or the log is in the window\'s data');
     must(! str_contains(json_encode($panel->snapshot), 'requires flywheel'), 'the log is sent to the browser');
     must(! str_contains((string) Cache::get('simplify-explain.talk.'.sha1($talk)), 'flywheel'), 'the kept log is not encrypted');
-    $hits = RateLimiter::attempts('simplify-explain.panel');
+    // Redis gives the number back as text.
+    $hits = (int) RateLimiter::attempts('simplify-explain.panel');
     $panel->set('question', 'Is 203.0.113.9 with password=hunter22 the cause?')->call('ask')->assertSet('followError', null)->assertSet('question', '');
     must(str_contains($panel->html(), 'Put the jar in mods.') && str_contains($panel->html(), 'Restart the server'), 'the answer is not shown');
-    must(RateLimiter::attempts('simplify-explain.panel') === $hits + 1, 'a question does not count in the daily limit');
+    must((int) RateLimiter::attempts('simplify-explain.panel') === $hits + 1, 'a question does not count in the daily limit');
     $panel->set('question', 'And then?')->call('ask');
     Http::assertSent(function (Request $request) {
         $messages = $request->data()['messages'] ?? [];
