@@ -40,4 +40,12 @@ return [
     'too_many' => 'Du har ställt många frågor på kort tid. Försök igen om :minutes minut.|Du har ställt många frågor på kort tid. Försök igen om :minutes minuter.',
     'daily_limit' => 'Panelen har nått sin dagliga gräns på :limit förklaringar. Försök igen i morgon.',
     'no_answer' => ':model kunde inte förklara raderna. Försök igen när felet dyker upp igen.',
+    'follow_ask' => 'Ställ en följdfråga',
+    'follow_send' => 'Fråga',
+    'follow_start' => 'Om den här loggen. Du kan ställa :max frågor.',
+    'follow_left' => ':left fråga kvar om den här loggen.|:left frågor kvar om den här loggen.',
+    'follow_done' => 'Du har ställt :max frågor om den här loggen. Kontrollera igen läser den senaste loggen och börjar om.',
+    'follow_wait' => 'Tänker på din fråga…',
+    'follow_gone' => 'Den här förklaringen finns inte kvar. Använd Kontrollera igen för att läsa den senaste loggen och ställ sedan din fråga.',
+    'follow_failed' => ':model kunde inte svara på frågan. Försök med andra ord.',
 ];

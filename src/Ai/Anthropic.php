@@ -48,14 +48,14 @@ final class Anthropic extends Provider
         return 'console.anthropic.com';
     }
 
-    public static function request(string $key, string $model, string $instructions, array $schema, string $question): array
+    public static function request(string $key, string $model, string $instructions, array $schema, string $question, array $earlier = []): array
     {
         $body = [
             'model' => $model,
             'max_tokens' => 8000,
             'system' => $instructions,
             'output_config' => ['effort' => 'low', 'format' => ['type' => 'json_schema', 'schema' => $schema]],
-            'messages' => [['role' => 'user', 'content' => $question]],
+            'messages' => self::messages($question, $earlier),
         ];
         // A log can look like a security topic. Opus and Sonnet then hand the question to a fitting model
         // instead of declining it. Haiku has no such fallback.

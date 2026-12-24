@@ -40,4 +40,12 @@ return [
     'too_many' => 'Ai pus multe întrebări într-un timp scurt. Încearcă din nou peste :minutes min.',
     'daily_limit' => 'Acest panou a atins limita zilnică de :limit explicații. Încearcă mâine.',
     'no_answer' => ':model nu a putut explica aceste linii. Încearcă din nou când eroarea reapare.',
+    'follow_ask' => 'Pune o întrebare suplimentară',
+    'follow_send' => 'Întreabă',
+    'follow_start' => 'Despre acest jurnal. Poți pune :max întrebări.',
+    'follow_left' => 'A mai rămas :left întrebare despre acest jurnal.|Au mai rămas :left întrebări despre acest jurnal.|Au mai rămas :left de întrebări despre acest jurnal.',
+    'follow_done' => 'Ai pus :max întrebări despre acest jurnal. „Verifică din nou” citește cel mai nou jurnal și o ia de la capăt.',
+    'follow_wait' => 'Mă gândesc la întrebarea ta…',
+    'follow_gone' => 'Această explicație nu mai este păstrată. Folosește „Verifică din nou” pentru a citi cel mai nou jurnal, apoi pune întrebarea.',
+    'follow_failed' => ':model nu a putut răspunde la această întrebare. Încearcă să o formulezi altfel.',
 ];

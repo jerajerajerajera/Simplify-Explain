@@ -46,14 +46,14 @@ final class Ollama extends Provider
         return 'ollama.com';
     }
 
-    public static function request(string $key, string $model, string $instructions, array $schema, string $question): array
+    public static function request(string $key, string $model, string $instructions, array $schema, string $question, array $earlier = []): array
     {
         return [
             'url' => self::endpoint($key),
             'headers' => [],
             'body' => [
                 'model' => $model,
-                'messages' => [['role' => 'system', 'content' => $instructions], ['role' => 'user', 'content' => $question]],
+                'messages' => [['role' => 'system', 'content' => $instructions], ...self::messages($question, $earlier)],
                 'format' => $schema,
                 'stream' => false,
             ],

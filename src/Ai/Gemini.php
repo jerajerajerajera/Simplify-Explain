@@ -48,14 +48,17 @@ final class Gemini extends Provider
         return 'aistudio.google.com';
     }
 
-    public static function request(string $key, string $model, string $instructions, array $schema, string $question): array
+    public static function request(string $key, string $model, string $instructions, array $schema, string $question, array $earlier = []): array
     {
         return [
             'url' => self::ENDPOINT.rawurlencode($model).':generateContent',
             'headers' => ['x-goog-api-key' => $key],
             'body' => [
                 'systemInstruction' => ['parts' => [['text' => $instructions]]],
-                'contents' => [['role' => 'user', 'parts' => [['text' => $question]]]],
+                'contents' => array_map(
+                    fn (array $message) => ['role' => $message['role'] === 'assistant' ? 'model' : 'user', 'parts' => [['text' => $message['content']]]],
+                    self::messages($question, $earlier),
+                ),
                 'generationConfig' => [
                     'responseMimeType' => 'application/json',
                     'responseJsonSchema' => self::withoutAdditionalProperties($schema),

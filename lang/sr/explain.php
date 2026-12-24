@@ -40,4 +40,12 @@ return [
     'too_many' => 'Postavio si mnogo pitanja za kratko vreme. Pokušaj ponovo za :minutes min.',
     'daily_limit' => 'Ovaj panel je dostigao dnevni limit od :limit objašnjenja. Pokušaj sutra.',
     'no_answer' => ':model nije mogao da objasni ove redove. Pokušaj ponovo kada se greška opet pojavi.',
+    'follow_ask' => 'Postavi dodatno pitanje',
+    'follow_send' => 'Pitaj',
+    'follow_start' => 'O ovom logu. Možeš da postaviš :max pitanja.',
+    'follow_left' => 'Preostalo je :left pitanje o ovom logu.|Preostala su :left pitanja o ovom logu.|Preostalo je :left pitanja o ovom logu.',
+    'follow_done' => 'Broj postavljenih pitanja o ovom logu: :max. „Proveri ponovo“ čita najnoviji log i počinje ispočetka.',
+    'follow_wait' => 'Razmišljam o tvom pitanju…',
+    'follow_gone' => 'Ovo objašnjenje se više ne čuva. Koristi „Proveri ponovo“ da se pročita najnoviji log, pa postavi pitanje.',
+    'follow_failed' => ':model nije mogao da odgovori na ovo pitanje. Pokušaj drugim rečima.',
 ];

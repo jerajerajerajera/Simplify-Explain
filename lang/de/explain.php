@@ -40,4 +40,12 @@ return [
     'too_many' => 'Du hast in kurzer Zeit viele Fragen gestellt. Versuch es in :minutes Minute erneut.|Du hast in kurzer Zeit viele Fragen gestellt. Versuch es in :minutes Minuten erneut.',
     'daily_limit' => 'Dieses Panel hat sein Tageslimit von :limit Erklärungen erreicht. Versuch es morgen erneut.',
     'no_answer' => ':model konnte diese Zeilen nicht erklären. Versuch es erneut, wenn der Fehler wieder auftritt.',
+    'follow_ask' => 'Stelle eine Folgefrage',
+    'follow_send' => 'Fragen',
+    'follow_start' => 'Zu diesem Log. Du kannst :max Fragen stellen.',
+    'follow_left' => 'Noch :left Frage zu diesem Log.|Noch :left Fragen zu diesem Log.',
+    'follow_done' => 'Du hast :max Fragen zu diesem Log gestellt. „Erneut prüfen“ liest das neueste Log und beginnt von vorn.',
+    'follow_wait' => 'Deine Frage wird bearbeitet…',
+    'follow_gone' => 'Diese Erklärung ist nicht mehr gespeichert. Lies mit „Erneut prüfen“ das neueste Log und stell dann deine Frage.',
+    'follow_failed' => ':model konnte diese Frage nicht beantworten. Versuch es mit anderen Worten.',
 ];

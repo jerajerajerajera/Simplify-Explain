@@ -48,7 +48,7 @@ final class OpenAi extends Provider
         return 'platform.openai.com';
     }
 
-    public static function request(string $key, string $model, string $instructions, array $schema, string $question): array
+    public static function request(string $key, string $model, string $instructions, array $schema, string $question, array $earlier = []): array
     {
         return [
             'url' => self::ENDPOINT,
@@ -56,7 +56,7 @@ final class OpenAi extends Provider
             'body' => [
                 'model' => $model,
                 'instructions' => $instructions,
-                'input' => $question,
+                'input' => self::messages($question, $earlier),
                 'max_output_tokens' => 8000,
                 'reasoning' => ['effort' => 'low'],
                 'text' => ['format' => ['type' => 'json_schema', 'name' => 'log_check', 'schema' => $schema, 'strict' => true]],

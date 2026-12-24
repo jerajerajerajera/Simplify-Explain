@@ -40,4 +40,12 @@ return [
     'too_many' => 'Vous avez posé beaucoup de questions en peu de temps. Réessayez dans :minutes minute.|Vous avez posé beaucoup de questions en peu de temps. Réessayez dans :minutes minutes.',
     'daily_limit' => 'Ce panel a atteint sa limite quotidienne de :limit explications. Réessayez demain.',
     'no_answer' => ':model n\'a pas pu expliquer ces lignes. Réessayez quand l\'erreur réapparaîtra.',
+    'follow_ask' => 'Posez une question de suivi',
+    'follow_send' => 'Demander',
+    'follow_start' => 'À propos de ce journal. Vous pouvez poser :max questions.',
+    'follow_left' => 'Encore :left question sur ce journal.|Encore :left questions sur ce journal.',
+    'follow_done' => 'Vous avez posé :max questions sur ce journal. « Vérifier à nouveau » lit le journal le plus récent et recommence.',
+    'follow_wait' => 'Réflexion sur votre question…',
+    'follow_gone' => 'Cette explication n’est plus conservée. Utilisez « Vérifier à nouveau » pour lire le journal le plus récent, puis posez votre question.',
+    'follow_failed' => ':model n’a pas pu répondre à cette question. Essayez de la formuler autrement.',
 ];

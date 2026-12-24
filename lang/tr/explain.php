@@ -40,4 +40,12 @@ return [
     'too_many' => 'Kısa sürede çok soru sordun. :minutes dakika sonra tekrar dene.|Kısa sürede çok soru sordun. :minutes dakika sonra tekrar dene.',
     'daily_limit' => 'Bu panel günlük :limit açıklama sınırına ulaştı. Yarın tekrar dene.',
     'no_answer' => ':model bu satırları açıklayamadı. Hata yeniden görünce tekrar dene.',
+    'follow_ask' => 'Bir soru daha sor',
+    'follow_send' => 'Sor',
+    'follow_start' => 'Bu günlük hakkında. :max soru sorabilirsin.',
+    'follow_left' => 'Bu günlük hakkında :left soru kaldı.',
+    'follow_done' => 'Bu günlük hakkında :max soru sordun. Tekrar kontrol et, en yeni günlüğü okur ve baştan başlar.',
+    'follow_wait' => 'Sorun düşünülüyor…',
+    'follow_gone' => 'Bu açıklama artık saklanmıyor. En yeni günlüğü okumak için Tekrar kontrol et düğmesini kullan, sonra sorunu sor.',
+    'follow_failed' => ':model bu soruyu yanıtlayamadı. Başka sözcüklerle sormayı dene.',
 ];

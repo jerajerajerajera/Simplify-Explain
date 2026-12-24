@@ -40,4 +40,12 @@ return [
     'too_many' => 'Kamu mengajukan banyak pertanyaan dalam waktu singkat. Coba lagi dalam :minutes menit.',
     'daily_limit' => 'Panel ini sudah mencapai batas harian :limit penjelasan. Coba lagi besok.',
     'no_answer' => ':model tidak bisa menjelaskan baris-baris ini. Coba lagi saat galatnya muncul lagi.',
+    'follow_ask' => 'Ajukan pertanyaan lanjutan',
+    'follow_send' => 'Tanya',
+    'follow_start' => 'Tentang log ini. Kamu bisa mengajukan :max pertanyaan.',
+    'follow_left' => 'Sisa :left pertanyaan tentang log ini.',
+    'follow_done' => 'Kamu sudah mengajukan :max pertanyaan tentang log ini. Periksa lagi membaca log terbaru dan mulai dari awal.',
+    'follow_wait' => 'Memikirkan pertanyaanmu…',
+    'follow_gone' => 'Penjelasan ini sudah tidak disimpan. Gunakan Periksa lagi untuk membaca log terbaru, lalu ajukan pertanyaanmu.',
+    'follow_failed' => ':model tidak bisa menjawab pertanyaan ini. Coba dengan kata-kata lain.',
 ];

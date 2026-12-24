@@ -20,8 +20,8 @@ final class LogCheck
     /** Lines sent per question. Wings keeps at most 100 for its log endpoint. */
     public const LINES = 100;
 
-    /** Questions per person per 10 minutes, and for the whole panel per day. */
-    public const PER_USER = 6;
+    /** Explanations and follow-up questions together, per person per 10 minutes and for the whole panel per day. */
+    public const PER_USER = 12;
 
     public const PER_DAY = 200;
 
@@ -146,7 +146,13 @@ final class LogCheck
     /** The instructions with the language the answer should be in. */
     public static function instructions(string $locale): string
     {
-        return self::INSTRUCTIONS.' Answer in '.(self::LANGUAGES[$locale] ?? self::LANGUAGES[explode('_', $locale)[0]] ?? 'English').'.';
+        return self::INSTRUCTIONS.' Answer in '.self::language($locale).'.';
+    }
+
+    /** The name of the language of a panel locale, for the service. */
+    public static function language(string $locale): string
+    {
+        return self::LANGUAGES[$locale] ?? self::LANGUAGES[explode('_', $locale)[0]] ?? 'English';
     }
 
     /**
@@ -165,15 +171,46 @@ final class LogCheck
             if (! is_array($issue) || trim((string) ($issue['title'] ?? '')) === '') {
                 continue;
             }
-            $steps = array_map(fn ($step) => trim((string) $step), (array) ($issue['steps'] ?? []));
             $issues[] = [
                 'title' => trim((string) $issue['title']),
                 'cause' => trim((string) ($issue['cause'] ?? '')),
-                'steps' => array_values(array_slice(array_filter($steps, fn (string $step) => $step !== ''), 0, 5)),
+                'steps' => self::steps($issue['steps'] ?? []),
             ];
         }
 
         return ['found' => ($data['found'] ?? true) !== false, 'summary' => trim($data['summary']), 'issues' => $issues];
+    }
+
+    /** @return list<string> at most five steps, without empty ones */
+    public static function steps(mixed $steps): array
+    {
+        $steps = array_map(fn ($step) => trim((string) $step), array_filter((array) $steps, 'is_scalar'));
+
+        return array_slice(array_values(array_filter($steps, fn (string $step) => $step !== '')), 0, 5);
+    }
+
+    /**
+     * Counts one request to the service, or says why this person has to wait. $personal is null in the terminal, which
+     * only counts for the panel.
+     */
+    public static function limited(?string $personal): ?string
+    {
+        if ($personal !== null && self::guarded(fn () => RateLimiter::tooManyAttempts($personal, self::PER_USER), false)) {
+            $minutes = max(1, (int) ceil(RateLimiter::availableIn($personal) / 60));
+
+            return trans_choice('simplify-explain::explain.too_many', $minutes, ['minutes' => $minutes]);
+        }
+        if (self::guarded(fn () => RateLimiter::tooManyAttempts('simplify-explain.panel', self::PER_DAY), false)) {
+            return __('simplify-explain::explain.daily_limit', ['limit' => self::PER_DAY]);
+        }
+        self::guarded(function () use ($personal): void {
+            if ($personal !== null) {
+                RateLimiter::hit($personal, 600);
+            }
+            RateLimiter::hit('simplify-explain.panel', 86400);
+        });
+
+        return null;
     }
 
     /**
@@ -182,7 +219,7 @@ final class LogCheck
      * where the lines come from.
      *
      * @param  iterable<mixed>  $lines
-     * @return array<string, mixed> ['ok' => true, 'found', 'summary', 'issues', 'lines', 'model'] or ['ok' => false, 'error']
+     * @return array<string, mixed> ['ok' => true, 'found', 'summary', 'issues', 'lines', 'model', 'sent'] or ['ok' => false, 'error']
      */
     public static function run(iterable $lines, string $context, ?string $personal, string $empty, ?string $key = null): array
     {
@@ -200,26 +237,16 @@ final class LogCheck
         $locale = app()->getLocale();
         $cacheKey = 'simplify-explain.answer.'.sha1($settings['provider'].$settings['model'].$locale.$context.implode("\n", $lines));
         $cached = self::guarded(fn () => Cache::get($cacheKey));
-        if (is_array($cached)) {
-            return ['ok' => true, ...$cached];
-        }
-        if ($personal !== null && self::guarded(fn () => RateLimiter::tooManyAttempts($personal, self::PER_USER), false)) {
-            $minutes = max(1, (int) ceil(RateLimiter::availableIn($personal) / 60));
-
-            return ['ok' => false, 'error' => trans_choice('simplify-explain::explain.too_many', $minutes, ['minutes' => $minutes])];
-        }
-        if (self::guarded(fn () => RateLimiter::tooManyAttempts('simplify-explain.panel', self::PER_DAY), false)) {
-            return ['ok' => false, 'error' => __('simplify-explain::explain.daily_limit', ['limit' => self::PER_DAY])];
-        }
-        self::guarded(function () use ($personal): void {
-            if ($personal !== null) {
-                RateLimiter::hit($personal, 600);
-            }
-            RateLimiter::hit('simplify-explain.panel', 86400);
-        });
         // The time lets the service see that a warning from hours ago is not a problem now.
-        $context = trim($context."\nCurrent time on the panel: ".date('Y-m-d H:i:s T'));
-        $request = $provider::request($key, $settings['model'], self::instructions($locale), self::SCHEMA, self::question($lines, $context));
+        $sent = self::question($lines, trim($context."\nCurrent time on the panel: ".date('Y-m-d H:i:s T')));
+        if (is_array($cached)) {
+            return ['ok' => true, ...$cached, 'sent' => $sent];
+        }
+        $limited = self::limited($personal);
+        if ($limited !== null) {
+            return ['ok' => false, 'error' => $limited];
+        }
+        $request = $provider::request($key, $settings['model'], self::instructions($locale), self::SCHEMA, $sent);
         $result = Client::send($provider, $request);
         if (! $result['ok']) {
             return $result;
@@ -232,11 +259,11 @@ final class LogCheck
         $answer += ['lines' => count($lines), 'model' => $model];
         self::guarded(fn () => Cache::put($cacheKey, $answer, now()->addMinutes(10)));
 
-        return ['ok' => true, ...$answer];
+        return ['ok' => true, ...$answer, 'sent' => $sent];
     }
 
     /** Runs $callback; when the cache store is broken (a half-working panel) it returns $fallback instead of failing. */
-    private static function guarded(callable $callback, mixed $fallback = null): mixed
+    public static function guarded(callable $callback, mixed $fallback = null): mixed
     {
         try {
             return $callback();

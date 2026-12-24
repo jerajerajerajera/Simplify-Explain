@@ -11,6 +11,7 @@ use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Simplify\Core\Support\PanelSettings;
 use Simplify\Explain\Services\Explainer;
+use Simplify\Explain\Services\FollowUp;
 
 /** The content of the Explain popup: checks the log once it opens and shows the answer. */
 final class ExplainPanel extends Component
@@ -37,6 +38,21 @@ final class ExplainPanel extends Component
 
     /** @var array<string, mixed>|null */
     public ?array $result = null;
+
+    /** The follow-up question being typed. */
+    public string $question = '';
+
+    /** @var list<array{question: string, answer: string, steps: list<string>}> */
+    #[Locked]
+    public array $followUps = [];
+
+    /** Why the last follow-up question got no answer. */
+    #[Locked]
+    public ?string $followError = null;
+
+    /** The kept explanation the follow-up questions are about (FollowUp). */
+    #[Locked]
+    public ?string $talk = null;
 
     /** The window's title: what is explained. */
     public function heading(): string
@@ -69,6 +85,31 @@ final class ExplainPanel extends Component
             'problem' => Explainer::problem((string) $this->problem),
             default => ['ok' => false, 'error' => __('simplify-explain::explain.not_allowed')],
         };
+        $this->talk = $this->result['talk'] ?? null;
+        unset($this->result['talk']);
+        $this->reset('question', 'followUps', 'followError');
+    }
+
+    /** Asks a follow-up question about the explanation in the window. */
+    public function ask(): void
+    {
+        if ($this->talk === null || trim($this->question) === '') {
+            return;
+        }
+        $server = $this->source === 'console' ? Server::find($this->serverId) : null;
+        $answer = Explainer::followUp($this->source, $server, $this->problem, $this->talk, $this->question);
+        $this->followError = $answer['error'] ?? null;
+        if ($answer['ok']) {
+            $this->followUps[] = ['question' => $answer['question'], 'answer' => $answer['answer'], 'steps' => $answer['steps']];
+            $this->question = '';
+        }
+        $this->dispatch('simplify-explain-answered');
+    }
+
+    /** How many follow-up questions are left. */
+    public function questionsLeft(): int
+    {
+        return max(0, FollowUp::MAX - count($this->followUps));
     }
 
     /**

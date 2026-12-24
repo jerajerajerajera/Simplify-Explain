@@ -40,4 +40,12 @@ return [
     'too_many' => '你在短时间内提问太多。请在 :minutes 分钟后重试。',
     'daily_limit' => '此面板已达到每日 :limit 次解释的上限。请明天再试。',
     'no_answer' => ':model 无法解释这些行。请在错误再次出现时重试。',
+    'follow_ask' => '继续提问',
+    'follow_send' => '提问',
+    'follow_start' => '关于此日志，你可以提 :max 个问题。',
+    'follow_left' => '关于此日志还可以提 :left 个问题。',
+    'follow_done' => '你已就此日志提了 :max 个问题。“再次检查”会读取最新日志并重新开始。',
+    'follow_wait' => '正在思考你的问题…',
+    'follow_gone' => '此说明已不再保存。请用“再次检查”读取最新日志，然后提问。',
+    'follow_failed' => ':model 无法回答这个问题。请换个说法试试。',
 ];

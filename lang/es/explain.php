@@ -40,4 +40,12 @@ return [
     'too_many' => 'Has hecho muchas preguntas en poco tiempo. Inténtalo de nuevo en :minutes minuto.|Has hecho muchas preguntas en poco tiempo. Inténtalo de nuevo en :minutes minutos.',
     'daily_limit' => 'Este panel ha alcanzado su límite diario de :limit explicaciones. Inténtalo mañana.',
     'no_answer' => ':model no pudo explicar estas líneas. Inténtalo de nuevo cuando el error vuelva a aparecer.',
+    'follow_ask' => 'Haz otra pregunta',
+    'follow_send' => 'Preguntar',
+    'follow_start' => 'Sobre este registro. Puedes hacer :max preguntas.',
+    'follow_left' => 'Queda :left pregunta sobre este registro.|Quedan :left preguntas sobre este registro.',
+    'follow_done' => 'Has hecho :max preguntas sobre este registro. Comprobar de nuevo lee el registro más reciente y empieza de cero.',
+    'follow_wait' => 'Pensando en tu pregunta…',
+    'follow_gone' => 'Esta explicación ya no se conserva. Usa Comprobar de nuevo para leer el registro más reciente y haz luego tu pregunta.',
+    'follow_failed' => ':model no pudo responder a esta pregunta. Prueba con otras palabras.',
 ];

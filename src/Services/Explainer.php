@@ -48,7 +48,7 @@ final class Explainer
             return self::notAllowed();
         }
 
-        return self::ask('console', $server, null, self::limitKey($user), '');
+        return self::remember(self::ask('console', $server, null, self::limitKey($user), ''), $user);
     }
 
     /**
@@ -63,7 +63,7 @@ final class Explainer
             return self::notAllowed();
         }
 
-        return self::ask('panel', null, null, self::limitKey($user), self::ASKED_FROM['panel']);
+        return self::remember(self::ask('panel', null, null, self::limitKey($user), self::ASKED_FROM['panel']), $user);
     }
 
     /**
@@ -78,7 +78,7 @@ final class Explainer
             return self::notAllowed();
         }
 
-        return self::ask('wings', null, $node, self::limitKey($user), self::ASKED_FROM['panel']);
+        return self::remember(self::ask('wings', null, $node, self::limitKey($user), self::ASKED_FROM['panel']), $user);
     }
 
     /**
@@ -105,7 +105,27 @@ final class Explainer
         }
         $result = LogCheck::run($details['lines'], $details['context'], self::limitKey($user), __('simplify-explain::explain.problem_empty'));
 
-        return $result + ['title' => $details['title']];
+        return self::remember($result, $user) + ['title' => $details['title']];
+    }
+
+    /**
+     * Asks a follow-up question about an explanation of the methods above. Who may see the log is checked again with
+     * every question: someone can lose access while the window is open.
+     *
+     * @param  string  $talk  the id remember() gave with the explanation
+     * @return array<string, mixed>
+     */
+    public static function followUp(string $source, ?Server $server, ?string $problem, string $talk, string $question): array
+    {
+        $user = user();
+        $allowed = match ($source) {
+            'console' => $server !== null && self::mayExplainConsole($user, $server),
+            'panel', 'wings' => self::mayExplainLogs($user),
+            'problem' => Settings::availableFor($user) && Problems::sourceFor((string) $problem, $user) !== null,
+            default => false,
+        };
+
+        return $allowed ? FollowUp::ask($talk, (int) $user->id, $question, self::limitKey($user)) : self::notAllowed();
     }
 
     /**
@@ -138,6 +158,23 @@ final class Explainer
         $lines = array_slice($lines, -max(1, min(LogCheck::LINES, $limit)));
 
         return LogCheck::run($lines, trim($context.' '.$asked), $personal, __('simplify-explain::explain.'.$source.'_empty'), $key);
+    }
+
+    /**
+     * Keeps an explanation of the service for follow-up questions, under the id in 'talk'. The log itself ('sent') stays
+     * on the panel and never goes to the browser.
+     *
+     * @param  array<string, mixed>  $result
+     * @return array<string, mixed>
+     */
+    private static function remember(array $result, mixed $user): array
+    {
+        if (isset($result['sent'])) {
+            $result['talk'] = FollowUp::start((int) $user->id, $result['sent'], $result);
+        }
+        unset($result['sent']);
+
+        return $result;
     }
 
     private static function limitKey(mixed $user): string

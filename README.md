@@ -15,6 +15,7 @@ ticket with the explanation filled in, otherwise it opens the support link set i
 ## Highlights
 
 - Explain on a server's console: first whether something is wrong, then the likely cause and steps to fix it.
+- Follow-up questions in the same window, such as "where do I put that file?".
 - A question button after every error message, in Simplify, its add-ons, Pelican and other plugins.
 - Your own key for Claude, GPT or Gemini, or your own Ollama server.
 - An emergency page and a command for when the panel itself is broken.
@@ -24,6 +25,7 @@ ticket with the explanation filled in, otherwise it opens the support link set i
 ### Explaining
 
 - **Explain** on a server's console. For root admins also the panel log and the Wings log of a node.
+- **Follow-up questions** under an explanation, up to five about one log. **Check again** reads the newest log and starts over.
 - Every red message in Pelican gets an **Explain** link, and Pelican's Health page an Explain button while a check
   fails or warns. With Simplify, its error messages and those of its add-ons get the question button.
 - The answer names the model and how many lines it read. Passwords, keys and user names in addresses are hidden
@@ -33,7 +35,8 @@ ticket with the explanation filled in, otherwise it opens the support link set i
 
 - Claude, GPT or Gemini with your own API key and a model you pick, or Ollama on your own server so the logs stay on
   your network. **Test** checks the key or the address.
-- Who may use it: everyone who can see a console, or administrators only. A fixed daily limit of explanations for the whole panel.
+- Who may use it: everyone who can see a console, or administrators only. Fixed limits: 200
+  explanations and follow-up questions a day for the whole panel, and 12 per person in 10 minutes.
 - The key is stored encrypted and never shown again; **Remove the saved key** takes it away.
 
 ### When the panel breaks
@@ -196,6 +199,9 @@ presses Explain or Test. It then sends the last log lines (at most 100) to the c
 | Ollama | the address of your own Ollama server (no key) |
 
 Before sending, IP addresses, e-mail addresses, passwords, tokens and long secrets are replaced with `[hidden]`.
+A follow-up question sends the same cleaned lines again, with the explanation, the earlier questions and the new
+question, which is cleaned the same way. For that the panel keeps them encrypted for at most 30 minutes; they are never
+sent to the browser. A question therefore costs about as much as an explanation.
 The API key is stored encrypted with the panel's `APP_KEY` and never shown again. There is no telemetry.
 
 ## Updates

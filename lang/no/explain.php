@@ -40,4 +40,12 @@ return [
     'too_many' => 'Du har stilt mange spørsmål på kort tid. Prøv igjen om :minutes minutt.|Du har stilt mange spørsmål på kort tid. Prøv igjen om :minutes minutter.',
     'daily_limit' => 'Dette panelet har nådd den daglige grensen på :limit forklaringer. Prøv igjen i morgen.',
     'no_answer' => ':model kunne ikke forklare disse linjene. Prøv igjen når feilen dukker opp igjen.',
+    'follow_ask' => 'Still et oppfølgingsspørsmål',
+    'follow_send' => 'Spør',
+    'follow_start' => 'Om denne loggen. Du kan stille :max spørsmål.',
+    'follow_left' => ':left spørsmål igjen om denne loggen.',
+    'follow_done' => 'Du har stilt :max spørsmål om denne loggen. Sjekk igjen leser den nyeste loggen og starter på nytt.',
+    'follow_wait' => 'Tenker på spørsmålet ditt…',
+    'follow_gone' => 'Denne forklaringen er ikke lenger lagret. Bruk Sjekk igjen for å lese den nyeste loggen, og still så spørsmålet ditt.',
+    'follow_failed' => ':model kunne ikke svare på spørsmålet. Prøv med andre ord.',
 ];

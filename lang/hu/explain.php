@@ -40,4 +40,12 @@ return [
     'too_many' => 'Rövid idő alatt sok kérdést tettél fel. Próbáld újra :minutes perc múlva.|Rövid idő alatt sok kérdést tettél fel. Próbáld újra :minutes perc múlva.',
     'daily_limit' => 'Ez a panel elérte a napi :limit magyarázatos limitet. Próbáld újra holnap.',
     'no_answer' => 'A(z) :model nem tudta megmagyarázni ezeket a sorokat. Próbáld újra, ha a hiba ismét megjelenik.',
+    'follow_ask' => 'Kérdezz tovább',
+    'follow_send' => 'Kérdezés',
+    'follow_start' => 'Erről a naplóról. :max kérdést tehetsz fel.',
+    'follow_left' => 'Még :left kérdés erről a naplóról.',
+    'follow_done' => 'Feltettél :max kérdést erről a naplóról. Az „Ellenőrzés újra” beolvassa a legújabb naplót, és elölről kezdi.',
+    'follow_wait' => 'A kérdéseden gondolkodom…',
+    'follow_gone' => 'Ez a magyarázat már nincs meg. Az „Ellenőrzés újra” gombbal olvasd be a legújabb naplót, majd tedd fel a kérdésed.',
+    'follow_failed' => ':model nem tudott válaszolni erre a kérdésre. Próbáld más szavakkal.',
 ];

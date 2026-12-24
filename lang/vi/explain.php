@@ -40,4 +40,12 @@ return [
     'too_many' => 'Bạn đã hỏi rất nhiều trong thời gian ngắn. Hãy thử lại sau :minutes phút.',
     'daily_limit' => 'Panel này đã đạt giới hạn :limit lượt giải thích mỗi ngày. Hãy thử lại vào ngày mai.',
     'no_answer' => ':model không thể giải thích những dòng này. Hãy thử lại khi lỗi xuất hiện lần nữa.',
+    'follow_ask' => 'Đặt câu hỏi tiếp theo',
+    'follow_send' => 'Hỏi',
+    'follow_start' => 'Về nhật ký này. Bạn có thể đặt :max câu hỏi.',
+    'follow_left' => 'Còn :left câu hỏi về nhật ký này.',
+    'follow_done' => 'Bạn đã đặt :max câu hỏi về nhật ký này. Kiểm tra lại sẽ đọc nhật ký mới nhất và bắt đầu lại.',
+    'follow_wait' => 'Đang suy nghĩ về câu hỏi của bạn…',
+    'follow_gone' => 'Phần giải thích này không còn được lưu. Hãy dùng Kiểm tra lại để đọc nhật ký mới nhất rồi đặt câu hỏi.',
+    'follow_failed' => ':model không trả lời được câu hỏi này. Hãy thử hỏi bằng cách khác.',
 ];
