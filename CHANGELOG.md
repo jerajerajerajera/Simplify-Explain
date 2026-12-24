@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.6
+
 - New: ask follow-up questions in the Explain window, up to five about one explanation. The question goes to the AI service you chose, together with the same log lines (passwords and addresses hidden), the explanation and your earlier questions. The panel keeps those encrypted for at most 30 minutes. A question counts as one explanation in the daily limit, and one person can now ask 12 times in 10 minutes instead of 6.
 - Fixed: the Explain window had no close button at the top, and on a phone the bottom bar covered its Close button. It now has one at the top, and the window lies over the bar (EX-B4).
 

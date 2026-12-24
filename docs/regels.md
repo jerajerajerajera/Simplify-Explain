@@ -466,6 +466,9 @@ opschoonronde als eigen PR op basis van die principes.
 #### P-36 Veiligheid voorop
 *Principe:* 1. Rechten altijd server-side, invoer valideren, uitvoer escapen, CSRF bij elke actie, geen open routes
 zonder controle (open routes staan in de README onder "What it sends where"). Bij twijfel niet bouwen maar vragen.
+Wat Simplify buiten het paneel laat zien, en waar, bepaalt één pagina: Website › Visibility (V75). Elke plek vraagt het
+aan `Sharing` op de server; wat uit staat gaat er niet uit, ook niet in de API of de paginabron. Een nieuw gegeven of een
+nieuwe plek komt in die tabel, en van een add-on begint die uit.
 *Vervangt:* R63.
 
 #### P-37 Testfase
