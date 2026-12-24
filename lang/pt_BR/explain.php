@@ -40,4 +40,12 @@ return [
     'too_many' => 'Você fez muitas perguntas em pouco tempo. Tente de novo em :minutes minuto.|Você fez muitas perguntas em pouco tempo. Tente de novo em :minutes minutos.',
     'daily_limit' => 'Este painel atingiu o limite diário de :limit explicações. Tente amanhã.',
     'no_answer' => 'O :model não conseguiu explicar estas linhas. Tente de novo quando o erro aparecer outra vez.',
+    'follow_ask' => 'Faça outra pergunta',
+    'follow_send' => 'Perguntar',
+    'follow_start' => 'Sobre este log. Você pode fazer :max perguntas.',
+    'follow_left' => 'Resta :left pergunta sobre este log.|Restam :left perguntas sobre este log.',
+    'follow_done' => 'Você fez :max perguntas sobre este log. Verificar novamente lê o log mais recente e recomeça.',
+    'follow_wait' => 'Pensando na sua pergunta…',
+    'follow_gone' => 'Esta explicação não está mais guardada. Use Verificar novamente para ler o log mais recente e depois faça sua pergunta.',
+    'follow_failed' => ':model não conseguiu responder a esta pergunta. Tente com outras palavras.',
 ];

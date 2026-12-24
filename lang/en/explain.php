@@ -40,4 +40,12 @@ return [
     'too_many' => 'You asked a lot of questions in a short time. Try again in :minutes minute.|You asked a lot of questions in a short time. Try again in :minutes minutes.',
     'daily_limit' => 'This panel reached its daily limit of :limit explanations. Try again tomorrow.',
     'no_answer' => ':model could not explain these lines. Try again after the error shows up again.',
+    'follow_ask' => 'Ask a follow-up question',
+    'follow_send' => 'Ask',
+    'follow_start' => 'About this log. You can ask :max questions.',
+    'follow_left' => ':left question left about this log.|:left questions left about this log.',
+    'follow_done' => 'You asked :max questions about this log. Check again reads the newest log and starts over.',
+    'follow_wait' => 'Thinking about your question…',
+    'follow_gone' => 'This explanation is no longer kept. Use Check again to read the newest log, then ask your question.',
+    'follow_failed' => ':model could not answer this question. Try to ask it in other words.',
 ];

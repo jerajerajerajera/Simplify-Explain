@@ -45,6 +45,15 @@ check('ollama: missing model', Ollama::failure(404, ['error' => 'model "x" not f
 check('ollama: any model name, unsafe ones fall back', Providers::model('ollama', 'qwen3:8b') === 'qwen3:8b'
     && Providers::model('ollama', 'a b;rm') === 'llama3.3' && Providers::model('anthropic', 'qwen3:8b') === 'claude-opus-5-5');
 
+$earlier = [['question' => 'log', 'answer' => '{"found":true}'], ['question' => 'why', 'answer' => '{"answer":"because"}']];
+$turns = [['user', 'log'], ['assistant', '{"found":true}'], ['user', 'why'], ['assistant', '{"answer":"because"}'], ['user', 'how']];
+$pairs = fn (array $messages) => array_map(fn (array $message) => [$message['role'], $message['content'] ?? $message['parts'][0]['text']], $messages);
+check('claude: earlier turns', $pairs(Anthropic::request('k', 'claude-opus-5-5', 'help', $schema, 'how', $earlier)['body']['messages']) === $turns);
+check('gpt: earlier turns', $pairs(OpenAi::request('k', 'gpt-6.1-sol', 'help', $schema, 'how', $earlier)['body']['input']) === $turns);
+check('ollama: earlier turns after the instructions', $pairs(Ollama::request('http://x', 'm', 'help', $schema, 'how', $earlier)['body']['messages']) === [['system', 'help'], ...$turns]);
+check('gemini: earlier turns, its own role for answers', $pairs(Gemini::request('k', 'gemini-3.8-flash', 'help', $schema, 'how', $earlier)['body']['contents'])
+    === array_map(fn (array $turn) => [$turn[0] === 'assistant' ? 'model' : 'user', $turn[1]], $turns));
+
 check('failure: 401', Anthropic::failure(401, []) === 'invalid_key');
 check('failure: gemini bad key', Gemini::failure(400, ['error' => ['message' => 'API key not valid. Please pass a valid API key.']]) === 'invalid_key');
 check('failure: no credit', OpenAi::failure(429, ['error' => ['code' => 'insufficient_quota']]) === 'no_credit');

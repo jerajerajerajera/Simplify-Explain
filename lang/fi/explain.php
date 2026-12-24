@@ -40,4 +40,12 @@ return [
     'too_many' => 'Kysyit paljon lyhyessä ajassa. Yritä uudelleen :minutes minuutin päästä.|Kysyit paljon lyhyessä ajassa. Yritä uudelleen :minutes minuutin päästä.',
     'daily_limit' => 'Tämä paneeli on saavuttanut päivärajan, :limit selitystä. Yritä huomenna uudelleen.',
     'no_answer' => ':model ei pystynyt selittämään näitä rivejä. Yritä uudelleen, kun virhe toistuu.',
+    'follow_ask' => 'Esitä jatkokysymys',
+    'follow_send' => 'Kysy',
+    'follow_start' => 'Tästä lokista. Voit esittää :max kysymystä.',
+    'follow_left' => ':left kysymys jäljellä tästä lokista.|:left kysymystä jäljellä tästä lokista.',
+    'follow_done' => 'Esitit :max kysymystä tästä lokista. Tarkista uudelleen lukee uusimman lokin ja aloittaa alusta.',
+    'follow_wait' => 'Mietitään kysymystäsi…',
+    'follow_gone' => 'Tätä selitystä ei enää säilytetä. Lue uusin loki valitsemalla Tarkista uudelleen ja esitä sitten kysymyksesi.',
+    'follow_failed' => ':model ei osannut vastata tähän kysymykseen. Kokeile toisin sanoin.',
 ];

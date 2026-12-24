@@ -40,4 +40,12 @@ return [
     'too_many' => 'Za krátkou dobu jsi položil hodně dotazů. Zkus to znovu za :minutes min.',
     'daily_limit' => 'Tento panel dosáhl denního limitu :limit vysvětlení. Zkus to zítra.',
     'no_answer' => ':model tyto řádky nedokázal vysvětlit. Zkus to znovu, až se chyba znovu objeví.',
+    'follow_ask' => 'Zeptej se na něco dalšího',
+    'follow_send' => 'Zeptat se',
+    'follow_start' => 'K tomuto logu. Můžeš položit :max otázek.',
+    'follow_left' => 'K tomuto logu zbývá :left otázka.|K tomuto logu zbývají :left otázky.|K tomuto logu zbývá :left otázek.',
+    'follow_done' => 'Počet položených otázek k tomuto logu: :max. „Zkontrolovat znovu“ přečte nejnovější log a začne od začátku.',
+    'follow_wait' => 'Přemýšlím o tvé otázce…',
+    'follow_gone' => 'Toto vysvětlení už není uložené. Pomocí „Zkontrolovat znovu“ načti nejnovější log a pak polož otázku.',
+    'follow_failed' => ':model na tuto otázku nedokáže odpovědět. Zkus ji položit jinými slovy.',
 ];

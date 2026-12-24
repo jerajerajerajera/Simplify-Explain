@@ -23,6 +23,7 @@ use Illuminate\Foundation\Testing\Concerns\InteractsWithSession;
 use Illuminate\Foundation\Testing\Concerns\MakesHttpRequests;
 use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -47,6 +48,8 @@ use Simplify\Explain\Notifications\ExplainNotification;
 use Simplify\Explain\Problems\Problems;
 use Simplify\Explain\Providers\ExplainServiceProvider;
 use Simplify\Explain\Services\EmergencyAccess;
+use Simplify\Explain\Services\Explainer;
+use Simplify\Explain\Services\FollowUp;
 use Simplify\Explain\Services\HealthCheck;
 use Simplify\Explain\Services\LogCheck;
 use Simplify\Explain\Services\PanelLog;
@@ -97,6 +100,22 @@ function fakes(bool $found = true): void
         // Anything else Wings is asked while a page renders.
         '*:8080/*' => Http::response([]),
     ]);
+}
+
+/** The fake Claude explains the log first and then answers follow-up questions. */
+function fakeAnswers(): void
+{
+    Cache::flush();
+    RateLimiter::clear('simplify-explain.panel');
+    Http::swap(new Factory);
+    Http::fake([
+        'api.anthropic.com/*' => fn (Request $request) => Http::response(['stop_reason' => 'end_turn', 'content' => [['type' => 'text', 'text' => json_encode(
+            count($request->data()['messages']) === 1
+                ? ['found' => true, 'summary' => 'The Create mod needs Flywheel.', 'issues' => [['title' => 'Missing Flywheel', 'cause' => 'Create needs Flywheel.', 'steps' => []]]]
+                : ['answer' => 'Put the jar in mods.', 'steps' => ['Restart the server']],
+        )]]]),
+    ]);
+    fakes();
 }
 
 $failed = false;
@@ -490,6 +509,60 @@ step('with Simplify Hosting\'s tickets, "Open a ticket" starts a ticket with the
     $off->call('openTicket');
     must($tickets::$drafts === [], 'a ticket was drafted while Hosting\'s tickets are off');
     $tickets::$on = true;
+});
+step('a follow-up question sends the cleaned log and the earlier turns, at most five times', function () use ($admin, $server) {
+    fakeAnswers();
+    $panel = Livewire::actingAs($admin)->test(ExplainPanel::class, ['source' => 'console', 'serverId' => $server->id])->call('check')->assertSet('result.ok', true);
+    $talk = $panel->get('talk');
+    must(is_string($talk) && $panel->get('result.sent') === null && $panel->get('result.talk') === null, 'no explanation was kept, or the log is in the window\'s data');
+    must(! str_contains(json_encode($panel->snapshot), 'requires flywheel'), 'the log is sent to the browser');
+    must(! str_contains((string) Cache::get('simplify-explain.talk.'.sha1($talk)), 'flywheel'), 'the kept log is not encrypted');
+    $hits = RateLimiter::attempts('simplify-explain.panel');
+    $panel->set('question', 'Is 203.0.113.9 with password=hunter22 the cause?')->call('ask')->assertSet('followError', null)->assertSet('question', '');
+    must(str_contains($panel->html(), 'Put the jar in mods.') && str_contains($panel->html(), 'Restart the server'), 'the answer is not shown');
+    must(RateLimiter::attempts('simplify-explain.panel') === $hits + 1, 'a question does not count in the daily limit');
+    $panel->set('question', 'And then?')->call('ask');
+    Http::assertSent(function (Request $request) {
+        $messages = $request->data()['messages'] ?? [];
+
+        return count($messages) === 5 && array_column($messages, 'role') === ['user', 'assistant', 'user', 'assistant', 'user']
+            && str_contains($messages[0]['content'], 'requires flywheel') && str_contains($messages[1]['content'], 'Missing Flywheel')
+            && str_contains($messages[3]['content'], 'Put the jar in mods.') && $messages[4]['content'] === 'And then?'
+            && ! preg_match('/203\.0\.113|hunter22/', $request->body());
+    });
+    for ($i = count($panel->get('followUps')); $i < FollowUp::MAX; $i++) {
+        $panel->set('question', 'More?')->call('ask');
+    }
+    $html = $panel->html();
+    must(count($panel->get('followUps')) === FollowUp::MAX && ! str_contains($html, '<textarea') && str_contains($html, e(__('simplify-explain::explain.follow_done', ['max' => FollowUp::MAX]))), 'the question field stays after the last question');
+    $panel->set('question', 'One more?')->call('ask');
+    must(count($panel->get('followUps')) === FollowUp::MAX, 'more questions than allowed');
+    $panel->call('check')->assertSet('followUps', []);
+    must($panel->get('talk') !== $talk && str_contains($panel->html(), '<textarea'), 'Check again does not start over');
+});
+step('a follow-up question needs the kept explanation, its owner and access to the log', function () use ($admin, $player, $server) {
+    fakeAnswers();
+    $panel = Livewire::actingAs($admin)->test(ExplainPanel::class, ['source' => 'console', 'serverId' => $server->id])->call('check');
+    $talk = $panel->get('talk');
+    $gone = __('simplify-explain::explain.follow_gone');
+    must(FollowUp::ask($talk, $player->id, 'Why?', 'smoke')['error'] === $gone, 'someone else can ask about this explanation');
+    Carbon::setTestNow(now()->addMinutes(FollowUp::KEEP_MINUTES + 1));
+    $panel->set('question', 'Why?')->call('ask')->assertSet('followError', $gone)->assertSet('question', 'Why?');
+    Carbon::setTestNow();
+    // Asked as someone who cannot open the server (any more).
+    auth()->login($player);
+    must(Explainer::followUp('console', $server, null, $talk, 'Why?')['ok'] === false && Explainer::followUp('panel', null, null, $talk, 'Why?')['ok'] === false, 'a question without access to the log is answered');
+    Http::assertNotSent(fn (Request $request) => str_contains($request->body(), 'Why?'));
+});
+// EX-B4: Filament draws no close button for a window without a heading, and Close under it lay behind the bottom bar on a phone.
+step('the Explain window has its own close button, also while it reads and after an error', function () use ($admin, $player, $server) {
+    $close = 'x-on:click="close()"';
+    $panel = Livewire::actingAs($admin)->test(ExplainPanel::class, ['source' => 'console', 'serverId' => $server->id]);
+    must(str_contains($panel->html(), $close), 'no close button while it reads the log');
+    must(str_contains($panel->call('check')->html(), $close), 'no close button with the explanation');
+    $error = Livewire::actingAs($player)->test(ExplainPanel::class, ['source' => 'console', 'serverId' => $server->id])->call('check')->assertSet('result.ok', false)->html();
+    must(str_contains($error, $close) && ! str_contains($error, '<textarea'), 'no close button after an error, or a question field without an explanation');
+    must(str_contains(view('simplify-explain::styles')->render(), '.fi-modal:has(.sx-window)'), 'nothing puts the window over the bottom bar');
 });
 step('asking too often is limited per person and per panel', function () use ($admin, $server) {
     $person = 'simplify-explain.user.'.$admin->id;

@@ -40,4 +40,12 @@ return [
     'too_many' => 'Zadałeś dużo pytań w krótkim czasie. Spróbuj ponownie za :minutes min.',
     'daily_limit' => 'Ten panel osiągnął dzienny limit :limit wyjaśnień. Spróbuj jutro.',
     'no_answer' => ':model nie potrafił wyjaśnić tych linii. Spróbuj ponownie, gdy błąd znów się pojawi.',
+    'follow_ask' => 'Zadaj kolejne pytanie',
+    'follow_send' => 'Zapytaj',
+    'follow_start' => 'O tym logu. Możesz zadać :max pytań.',
+    'follow_left' => 'Pozostało :left pytanie o ten log.|Pozostały :left pytania o ten log.|Pozostało :left pytań o ten log.',
+    'follow_done' => 'Liczba zadanych pytań o ten log: :max. „Sprawdź ponownie” odczyta najnowszy log i zacznie od nowa.',
+    'follow_wait' => 'Zastanawiam się nad pytaniem…',
+    'follow_gone' => 'To wyjaśnienie nie jest już przechowywane. Użyj „Sprawdź ponownie”, aby odczytać najnowszy log, a potem zadaj pytanie.',
+    'follow_failed' => ':model nie może odpowiedzieć na to pytanie. Spróbuj zapytać innymi słowami.',
 ];

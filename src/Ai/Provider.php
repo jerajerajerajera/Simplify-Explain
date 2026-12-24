@@ -39,12 +39,31 @@ abstract class Provider
     abstract public static function keyPage(): string;
 
     /**
-     * A request that asks for an answer following $schema.
+     * A request that asks for an answer following $schema, after the questions and answers in $earlier.
      *
      * @param  array<string, mixed>  $schema
+     * @param  list<array{question: string, answer: string}>  $earlier
      * @return array{url: string, headers: array<string, string>, body: array<string, mixed>}
      */
-    abstract public static function request(string $key, string $model, string $instructions, array $schema, string $question): array;
+    abstract public static function request(string $key, string $model, string $instructions, array $schema, string $question, array $earlier = []): array;
+
+    /**
+     * The conversation as most services want it: every earlier question and answer, then the question.
+     *
+     * @param  list<array{question: string, answer: string}>  $earlier
+     * @return list<array{role: string, content: string}>
+     */
+    protected static function messages(string $question, array $earlier): array
+    {
+        $messages = [];
+        foreach ($earlier as $turn) {
+            $messages[] = ['role' => 'user', 'content' => $turn['question']];
+            $messages[] = ['role' => 'assistant', 'content' => $turn['answer']];
+        }
+        $messages[] = ['role' => 'user', 'content' => $question];
+
+        return $messages;
+    }
 
     /**
      * A tiny request that proves the key and the model work.

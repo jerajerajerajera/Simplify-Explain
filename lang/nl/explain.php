@@ -40,4 +40,12 @@ return [
     'too_many' => 'Je hebt in korte tijd veel vragen gesteld. Probeer het over :minutes minuut opnieuw.|Je hebt in korte tijd veel vragen gesteld. Probeer het over :minutes minuten opnieuw.',
     'daily_limit' => 'Dit paneel heeft de daglimiet van :limit uitleggen bereikt. Probeer het morgen opnieuw.',
     'no_answer' => ':model kon deze regels niet uitleggen. Probeer het opnieuw als de fout weer verschijnt.',
+    'follow_ask' => 'Stel een vervolgvraag',
+    'follow_send' => 'Vraag',
+    'follow_start' => 'Over deze log. Je kunt :max vragen stellen.',
+    'follow_left' => 'Nog :left vraag over deze log.|Nog :left vragen over deze log.',
+    'follow_done' => 'Je hebt :max vragen over deze log gesteld. Opnieuw controleren leest de nieuwste log en begint opnieuw.',
+    'follow_wait' => 'Je vraag wordt bekeken…',
+    'follow_gone' => 'Deze uitleg is niet meer bewaard. Gebruik Opnieuw controleren om de nieuwste log te lezen en stel dan je vraag.',
+    'follow_failed' => ':model kon deze vraag niet beantwoorden. Probeer het met andere woorden.',
 ];

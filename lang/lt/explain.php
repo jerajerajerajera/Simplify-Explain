@@ -40,4 +40,12 @@ return [
     'too_many' => 'Per trumpą laiką uždavėte daug klausimų. Bandykite dar kartą po :minutes min.',
     'daily_limit' => 'Ši panelė pasiekė dienos limitą – :limit paaiškinimų. Bandykite rytoj.',
     'no_answer' => ':model negalėjo paaiškinti šių eilučių. Bandykite dar kartą, kai klaida vėl pasirodys.',
+    'follow_ask' => 'Užduokite papildomą klausimą',
+    'follow_send' => 'Klausti',
+    'follow_start' => 'Apie šį žurnalą. Galite užduoti :max klausimus.',
+    'follow_left' => 'Liko :left klausimas apie šį žurnalą.|Liko :left klausimai apie šį žurnalą.|Liko :left klausimų apie šį žurnalą.',
+    'follow_done' => 'Užduotų klausimų apie šį žurnalą: :max. „Tikrinti dar kartą“ perskaito naujausią žurnalą ir pradeda iš naujo.',
+    'follow_wait' => 'Galvojama apie jūsų klausimą…',
+    'follow_gone' => 'Šis paaiškinimas nebesaugomas. Spustelėkite „Tikrinti dar kartą“, kad būtų perskaitytas naujausias žurnalas, ir užduokite klausimą.',
+    'follow_failed' => ':model negalėjo atsakyti į šį klausimą. Pabandykite paklausti kitais žodžiais.',
 ];
