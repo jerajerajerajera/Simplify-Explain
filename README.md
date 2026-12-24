@@ -55,7 +55,7 @@ ticket with the explanation filled in, otherwise it opens the support link set i
 ## Setup
 
 1. Install the plugin from the Pelican Hub.
-2. Open **Admin › Connections › Explain (AI)**, or **Admin → Simplify → Explain** without Simplify or with an older one.
+2. Open **Admin › Settings › Plugins › Explain**, or **Admin → Simplify → Explain** without Simplify or with an older one.
    With Simplify, root admins also find the AI service under **Connections** in the account menu.
 3. Choose Claude, GPT or Gemini and paste your own API key, or choose Ollama and fill in the address and model of
    your own Ollama server. Press **Test**; Save tests a new key too.
