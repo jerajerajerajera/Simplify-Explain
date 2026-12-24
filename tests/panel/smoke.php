@@ -615,13 +615,6 @@ step('settings and keys from PelicanSimplify are taken over', function () {
     must($settings['provider'] === 'gemini' && $settings['audience'] === 'admins' && Settings::key('gemini') === 'AIza-old', 'not taken over: '.json_encode($settings));
     $disk->delete('simplify/error-explainer.json');
 });
-step('with the newest Simplify the settings stand under Connections, for who may open them (V71)', function () use ($admin, $player) {
-    auth()->login($admin);
-    must(array_column(app(ExplainAddon::class)->adminPages(), 'group', 'key') === ['explain' => 'connections'], 'Explain is not under Connections');
-    auth()->login($player);
-    must(app(ExplainAddon::class)->adminPages() === [], 'someone without rights gets the settings');
-    auth()->logout();
-});
 // Last on purpose: rendering a whole error page compiles Filament's components outside a request, and the steps after
 // it would reuse those compiled views. view:clear afterwards leaves the panel as the smoke found it.
 step('Pelican\'s real 500 page links root admins to the emergency page, with and without Simplify', function () use ($admin, $player) {

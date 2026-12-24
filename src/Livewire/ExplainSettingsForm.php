@@ -19,7 +19,6 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Schemas\Schema;
 use Illuminate\Contracts\View\View;
-use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use Simplify\Explain\Ai\Client;
@@ -36,10 +35,6 @@ class ExplainSettingsForm extends Component implements HasActions, HasSchemas
 {
     use InteractsWithActions;
     use InteractsWithForms;
-
-    /** Simplify's admin menu names the part of a form it shows; Explain has one, so it is always everything. */
-    #[Locked]
-    public ?string $part = null;
 
     /** @var array<string, mixed>|null */
     public ?array $data = [];

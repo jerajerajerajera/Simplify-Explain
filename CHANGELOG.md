@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Changed: with the newest Simplify, its settings are one page in the Admin menu, Settings › Plugins › Explain.
+
 ## 2.0.0-rc.4
 
 - New: Save also tests an API key you just typed and says so when it does not work, instead of the first person who asks for an explanation finding out.
